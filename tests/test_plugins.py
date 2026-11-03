@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 import httpx
 
-ROOT = pathlib.Path(__file__).resolve().parents[3]
+PACKAGE_ROOT = pathlib.Path(__file__).resolve().parents[1]
 HTTPX_ASYNC_CLIENT = httpx.AsyncClient
 
 
@@ -19,12 +19,12 @@ def load_plugin(name, path):
 
 FILTER_MODULE = load_plugin(
     "gateway_retrieval",
-    ROOT / "integrations/open-webui/filters/gateway_retrieval.py",
+    PACKAGE_ROOT / "filters/gateway_retrieval.py",
 )
 FILTER = FILTER_MODULE.Filter
 PIPE_MODULE = load_plugin(
     "gateway_research",
-    ROOT / "integrations/open-webui/pipes/gateway_research.py",
+    PACKAGE_ROOT / "pipes/gateway_research.py",
 )
 PIPE = PIPE_MODULE.Pipe
 
