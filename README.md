@@ -3,6 +3,16 @@
 Plugins for the pinned Open WebUI image `ghcr.io/open-webui/open-webui:v0.6.5`.
 This repository is a plugin package, not a fork and not a copy of Open WebUI.
 
+## Architecture
+
+![Architecture: the pinned Open WebUI shell hosts the gateway retrieval filter and the gateway research pipe, both calling the Second Brain gateway over HTTP with the Bearer token; bootstrap.py waits for the shell health endpoint and imports both Function records into webui.db](docs/archify/second-brain-shell.svg)
+
+The package ships two Open WebUI Functions, both loaded from `webui.db` by the pinned image.
+`filters/gateway_retrieval.py` runs on every chat turn, asks the gateway for up to six matches, and
+prepends them as untrusted evidence; `pipes/gateway_research.py` answers a whole turn from the
+gateway with citations and uncertainty. `bootstrap.py` is the only writer: it waits for the shell to
+report healthy, then upserts both Function records with the `GATEWAY_URL` and `GATEWAY_TOKEN` Valves.
+
 ## Compatibility and licence
 
 The exact `v0.6.5` image tag's upstream `LICENSE` is BSD 3-Clause:
