@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e986e16a-9173-4336-8ea4-49cd91156f6f",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/root/.herdr/worktrees/second-brain-shell/docs-archify-readme/.archify/architecture-second-brain-shell-20261211-020600/candidate.json",
+  "output": "/root/.herdr/worktrees/second-brain-shell/docs-archify-readme/.archify/architecture-second-brain-shell-20261211-020600/second-brain-shell.html",
+  "specification": {
+    "sha256": "402dfb7d997eb7f6e14e96106fcfad49403a5cb9a93606106cf25282bc7bfed0",
+    "bytes": 4521
+  },
+  "artifact": {
+    "sha256": "07b3bba8410719dbdbb6fa50cef1b109c6b49d5bb7f3112b4b6a9a5706c1c1e4",
+    "bytes": 952289
+  }
+}
