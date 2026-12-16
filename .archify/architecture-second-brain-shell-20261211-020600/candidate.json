@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Second Brain Shell plugin package",
+    "output": ".archify/architecture-second-brain-shell-20261211-020600/second-brain-shell.html",
+    "quality_profile": "showcase",
+    "locale": "en",
+    "repository": {
+      "url": "https://github.com/darkrei08/pi-second-brain-shell.git",
+      "provider": "github",
+      "link_mode": "web",
+      "revision": "b32898738367180cd822f07b513a2e77b900df8f"
+    }
+  },
+  "layout": { "mode": "auto" },
+  "components": [
+    {
+      "id": "chat-user",
+      "type": "external",
+      "label": "Open WebUI user",
+      "sublabel": "chat session",
+      "sources": [{ "path": "README.md", "line": 24, "end_line": 31 }]
+    },
+    {
+      "id": "webui",
+      "type": "frontend",
+      "label": "Open WebUI shell",
+      "sublabel": "pinned v0.6.5 image, :3300",
+      "tag": "third-party image",
+      "sources": [
+        { "path": "README.md", "line": 3, "label": "pinned image" },
+        { "path": "bootstrap.py", "line": 17, "end_line": 26, "label": "/health gate" }
+      ]
+    },
+    {
+      "id": "retrieval-filter",
+      "type": "backend",
+      "label": "Gateway retrieval",
+      "sublabel": "filter, inlet hook",
+      "sources": [
+        { "path": "filters/gateway_retrieval.py", "line": 88, "end_line": 126, "label": "inlet" },
+        { "path": "filters/gateway_retrieval.py", "line": 13, "end_line": 30, "label": "URL guard" }
+      ]
+    },
+    {
+      "id": "research-pipe",
+      "type": "backend",
+      "label": "Gateway research",
+      "sublabel": "pipe, answer + citations",
+      "sources": [
+        { "path": "pipes/gateway_research.py", "line": 88, "end_line": 139, "label": "pipe" }
+      ]
+    },
+    {
+      "id": "bootstrap",
+      "type": "backend",
+      "label": "bootstrap.py",
+      "sublabel": "startup function import",
+      "sources": [{ "path": "bootstrap.py", "line": 29, "end_line": 68 }]
+    },
+    {
+      "id": "function-store",
+      "type": "database",
+      "label": "webui.db",
+      "sublabel": "function table",
+      "sources": [{ "path": "bootstrap.py", "line": 10, "end_line": 14 }]
+    },
+    {
+      "id": "gateway",
+      "type": "cloud",
+      "label": "Second Brain gateway",
+      "sublabel": "HTTP API, Bearer token",
+      "sources": [
+        { "path": "filters/gateway_retrieval.py", "line": 74, "end_line": 84 },
+        { "path": "pipes/gateway_research.py", "line": 74, "end_line": 84 }
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Open WebUI container (mounted package)",
+      "wraps": ["webui", "retrieval-filter", "research-pipe", "bootstrap", "function-store"]
+    }
+  ],
+  "connections": [
+    { "id": "user-chats", "from": "chat-user", "to": "webui", "label": "chat message", "variant": "emphasis" },
+    { "id": "inlet-inject", "from": "webui", "to": "retrieval-filter", "label": "inlet(body)" },
+    { "id": "pipe-route", "from": "webui", "to": "research-pipe", "label": "pipe(body)" },
+    { "id": "ask-retrieval", "from": "retrieval-filter", "to": "gateway", "label": "POST /v1/retrieval/query" },
+    { "id": "ask-research", "from": "research-pipe", "to": "gateway", "label": "POST /v1/research" },
+    { "id": "health-gate", "from": "bootstrap", "to": "webui", "label": "GET /health", "variant": "dashed" },
+    { "id": "import-functions", "from": "bootstrap", "to": "function-store", "label": "upsert 2 Functions" },
+    { "id": "load-functions", "from": "webui", "to": "function-store", "label": "active Functions", "variant": "dashed" }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Retrieval filter",
+      "items": [
+        "Takes the latest user message, sends it with limit 6",
+        "A folder-scoped chat narrows collection_ids, then folder_id is cleared",
+        "Up to 6 matches return as one system message marked untrusted data"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Research pipe",
+      "items": [
+        "Returns the gateway answer, its citations, unresolved and stale citation ids, and the uncertainty level",
+        "Both plugins refuse non-HTTPS gateways unless the host is loopback"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Bootstrap",
+      "items": [
+        "Waits for the shell health endpoint before touching the database",
+        "Reads GATEWAY_URL and GATEWAY_TOKEN from the environment into Valves",
+        "Idempotent upsert of both Function records, active and global"
+      ]
+    }
+  ]
+}

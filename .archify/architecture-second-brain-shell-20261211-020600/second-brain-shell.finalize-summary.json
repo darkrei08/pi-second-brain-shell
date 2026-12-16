@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "ok": true,
+  "command": "finalize",
+  "status": "pass",
+  "type": "architecture",
+  "quality": "showcase",
+  "specification": {
+    "path": "/root/.herdr/worktrees/second-brain-shell/docs-archify-readme/.archify/architecture-second-brain-shell-20261211-020600/candidate.json",
+    "sha256": "402dfb7d997eb7f6e14e96106fcfad49403a5cb9a93606106cf25282bc7bfed0",
+    "bytes": 4521
+  },
+  "artifact": {
+    "path": "/root/.herdr/worktrees/second-brain-shell/docs-archify-readme/.archify/architecture-second-brain-shell-20261211-020600/second-brain-shell.html",
+    "sha256": "07b3bba8410719dbdbb6fa50cef1b109c6b49d5bb7f3112b4b6a9a5706c1c1e4",
+    "bytes": 952289
+  },
+  "gates": {
+    "validate": "pass",
+    "deliver": "pass",
+    "check": "pass",
+    "browser-check": "pass"
+  },
+  "diagnostics": [],
+  "diagnosticSummary": {
+    "total": 0,
+    "shown": 0,
+    "truncated": false
+  },
+  "evidence": {
+    "receipt": "/root/.herdr/worktrees/second-brain-shell/docs-archify-readme/.archify/architecture-second-brain-shell-20261211-020600/second-brain-shell.finalize.json",
+    "summaryReceipt": "/root/.herdr/worktrees/second-brain-shell/docs-archify-readme/.archify/architecture-second-brain-shell-20261211-020600/second-brain-shell.finalize-summary.json",
+    "browserCheckReceipt": "/root/.herdr/worktrees/second-brain-shell/docs-archify-readme/.archify/architecture-second-brain-shell-20261211-020600/second-brain-shell.browser-check.json"
+  },
+  "repositoryReferences": {
+    "status": "verified",
+    "revision": "b32898738367180cd822f07b513a2e77b900df8f",
+    "count": 10
+  },
+  "codeAnalysisOffer": {
+    "action": "offer-code-analysis",
+    "reason": "Archify’s built-in Architecture Diagnosis adds component findings, a radial star map, and a rotatable 3D view of repository dependencies.",
+    "instruction": "Use the referenced pitch once per repository and wait for consent before starting.",
+    "dependencies": "installed",
+    "diagramButton": true,
+    "quality": "showcase",
+    "start": {
+      "argv": [
+        "/root/.nvm/versions/node/v22.23.4/bin/node",
+        "/root/.agents/skills/archify/bin/archify.mjs",
+        "start",
+        "/root/.herdr/worktrees/second-brain-shell/docs-archify-readme",
+        "--ir",
+        "/root/.herdr/worktrees/second-brain-shell/docs-archify-readme/.archify/architecture-second-brain-shell-20261211-020600/candidate.json",
+        "--quality",
+        "showcase"
+      ]
+    },
+    "reference": "references/delivery-contract.md#architecture-diagnosis-offer"
+  },
+  "update": {
+    "status": "current",
+    "installedVersion": "3.3.5",
+    "availableVersion": "3.3.5",
+    "releaseNotes": null,
+    "checkedAt": "2026-12-10T21:29:33.180Z",
+    "source": "cache",
+    "noticeRequired": false,
+    "noticeText": null
+  },
+  "visualReview": "not-requested",
+  "durationMs": 22143,
+  "browserCheck": {
+    "requested": true,
+    "ran": true
+  }
+}
